@@ -1,3 +1,105 @@
 # System identyfikacji użytkowników biblioteki
 
-Projekt wdrożeniowy wykorzystujący przetwarzanie brzegowe do identyfikacji użytkowników na podstawie kodów QR.
+Projekt systemu identyfikacji użytkowników biblioteki z wykorzystaniem kodów QR. Aplikacja wykorzystuje Python, OpenCV oraz FastAPI. Środowisko uruchomieniowe jest przygotowane z wykorzystaniem Dockera.
+
+## Wymagania
+
+- Docker Desktop
+- Git
+- Windows 10/11 lub Linux
+- Python 3.15 (opcjonalnie, do pracy bez Dockera)
+
+## 1. Pobranie projektu
+
+Sklonuj repozytorium:
+
+```bash
+git clone https://github.com/marcin-nowak-uni/system-identyfikacji-biblioteka.git
+```
+
+Przejdź do katalogu projektu:
+
+```bash
+cd system-identyfikacji-biblioteka
+```
+
+## 2. Uruchomienie projektu przez Docker
+
+Zbuduj obraz aplikacji:
+
+```bash
+docker compose build
+```
+
+Uruchom kontenery:
+
+```bash
+docker compose up -d
+```
+
+## 3. Sprawdzenie działania API
+
+Otwórz w przeglądarce:
+
+http://localhost:8000/docs
+
+Powinna pojawić się interaktywna dokumentacja API FastAPI.
+
+Dodatkowo można sprawdzić:
+
+- http://localhost:8000/ – strona główna API
+- http://localhost:8000/health – kontrola stanu aplikacji
+
+## 4. Zatrzymanie projektu
+
+Aby zatrzymać kontenery:
+
+```bash
+docker compose down
+```
+
+## 5. Pobranie najnowszych zmian
+
+Aby pobrać aktualne zmiany z repozytorium:
+
+```bash
+git pull
+```
+
+Po pobraniu zmian, jeśli zmieniły się zależności lub konfiguracja Dockera, przebuduj obraz:
+
+```bash
+docker compose up -d --build
+```
+
+## 6. Opcjonalne środowisko Python (bez Dockera)
+
+Jeżeli chcesz uruchamiać kod bezpośrednio na komputerze, możesz utworzyć lokalne środowisko Python.
+
+Utworzenie środowiska:
+
+```powershell
+py -3.15 -m venv .venv
+```
+
+Aktywacja w Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Instalacja bibliotek:
+
+```powershell
+pip install -r requirements.txt
+```
+
+## Uwagi
+
+- API i baza danych działają lokalnie.
+- Stanowiska komunikują się z API przez sieć LAN.
+- Obie stacje korzystają z jednej bazy danych obsługiwanej przez API.
+- Pliki bazy danych oraz lokalne konfiguracje nie są przesyłane do repozytorium.
+- Katalog `.venv` jest lokalnym środowiskiem i nie powinien być dodawany do repozytorium.
+- Do testów wykorzystywane są wyłącznie syntetyczne dane użytkowników.
+- Do uruchomienia projektu przez Docker nie jest wymagane lokalne instalowanie Pythona ani bibliotek.
