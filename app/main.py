@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+import fastapi
+from app.api.routes import users
 
 app = FastAPI(
     title="System identyfikacji użytkowników biblioteki",
@@ -6,6 +8,7 @@ app = FastAPI(
     version="0.1.0"
 )
 
+app.include_router(users.router)
 
 @app.get("/")
 def home():
