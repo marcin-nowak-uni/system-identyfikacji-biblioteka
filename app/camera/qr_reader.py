@@ -30,18 +30,44 @@ class QRReader:
         self._event_emitted: bool = False
         self._last_processing_fps: float = 0.0
 
+    def read(self, frame: np.ndarray) -> str | None:
+        if frame is None or frame.size == 0:
+            return None
+
+        # Pierwsza próba — oryginalny obraz
+        data, _, _ = self._detector.detectAndDecode(frame)
+
+        if data:
+            return data.strip() or None
+
+        # Druga próba — zmniejszony obraz
+        height, width = frame.shape[:2]
+
+        if min(height, width) >= 800:
+            smaller = cv2.resize(
+                frame,
+                (width // 4, height // 4),
+                interpolation=cv2.INTER_AREA
+            )
+
+            data, _, _ = self._detector.detectAndDecode(smaller)
+
+            if data:
+                return data.strip() or None
+
+        return None
+
     def process_frame(self, frame: np.ndarray) -> Optional[QRDetectionEvent]:
         """
         Analizuje pojedynczą klatkę.
         Zwraca QRDetectionEvent tylko raz dla nowej prezentacji kodu QR.
         """
         t_start = time.perf_counter()
-        raw_text, points, _ = self._detector.detectAndDecode(frame)
+        code = self.read(frame) or ""
         elapsed_sec = max(time.perf_counter() - t_start, 1e-6)
         self._last_processing_fps = round(1.0 / elapsed_sec, 2)
 
         now = time.monotonic()
-        code = raw_text.strip() if points is not None and raw_text else ""
 
         if not code:
             # Kod zniknął z kadru — sprawdź, czy minął czas wymagany do uzbrojenia (F-11)
